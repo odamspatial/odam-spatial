@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ODAM Spatial | Reality Capture &amp; Scan-vs-Model Intelligence for Ships, Submarines &amp; Shipyards</title>
+<meta name="description" content="ODAM Spatial delivers AI-powered 360°/LiDAR reality capture, dimensional verification and scan-vs-model comparison for ships, submarines and shipyards. On-prem secured. Engineered and operated in India.">
+<meta name="keywords" content="spatial intelligence India, reality capture ships, scan to model comparison, ship 3D scanning India, shipyard digitisation, digital twin shipyard, on-prem spatial intelligence, reality intelligence, quality control construction India">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-deep:#0A2A47;
+    --blue-mid:#0F3B63;
+    --blue-panel:#123F69;
+    --line:#2E6191;
+    --line-soft:#1C4A76;
+    --ink:#F3F1E7;
+    --fog:#A9C1D6;
+    --redline:#F5901E;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
+  body{
+    background:var(--blue-deep);
+    background-image:
+      repeating-linear-gradient(0deg, rgba(174,206,232,0.05) 0px, rgba(174,206,232,0.05) 1px, transparent 1px, transparent 42px),
+      repeating-linear-gradient(90deg, rgba(174,206,232,0.05) 0px, rgba(174,206,232,0.05) 1px, transparent 1px, transparent 42px);
+    color:var(--ink);
+    font-family:'IBM Plex Sans',sans-serif;
+    font-size:16px;
+    line-height:1.6;
+  }
+  h1,h2,h3{font-family:'Big Shoulders Display',sans-serif; font-weight:800; letter-spacing:0.01em; text-transform:uppercase;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit; text-decoration:none;}
+  img{display:block; max-width:100%; height:auto;}
+  .wrap{max-width:1220px; margin:0 auto; padding:0 32px;}
+  ::selection{background:var(--redline); color:var(--blue-deep);}
+
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace; font-size:12.5px; letter-spacing:0.16em; text-transform:uppercase;
+    color:var(--redline); display:flex; align-items:center; gap:10px; margin-bottom:16px;
+  }
+  .eyebrow::before{content:'';width:22px;height:1px;background:var(--redline);}
+  .pursuing{
+    display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:9.5px; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--blue-deep); background:var(--redline); padding:2px 6px; border-radius:2px; margin-left:6px; vertical-align:middle;
+  }
+
+  header{position:fixed; top:0; left:0; right:0; z-index:100; background:rgba(10,42,71,0.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--line-soft);}
+  nav{display:flex; align-items:center; justify-content:space-between; padding:13px 32px; max-width:1220px; margin:0 auto;}
+  .brand img{height:32px; width:auto;}
+  .navlinks{display:flex; gap:28px; align-items:center;}
+  .navlinks a{font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.03em; text-transform:uppercase; color:var(--fog); transition:color .2s;}
+  .navlinks a:hover{color:var(--ink);}
+  .cta-btn{
+    font-family:'IBM Plex Mono',monospace; font-size:12.5px; letter-spacing:0.05em; text-transform:uppercase;
+    background:transparent; color:var(--redline); border:1px solid var(--redline); padding:10px 18px; font-weight:600;
+    white-space:nowrap; transition:background .2s, color .2s; display:inline-block;
+  }
+  .cta-btn:hover{background:var(--redline); color:var(--blue-deep);}
+  .menu-toggle{display:none; background:none; border:none; color:var(--ink); font-size:24px; cursor:pointer;}
+  @media (max-width:980px){
+    .navlinks{position:fixed; top:60px; left:0; right:0; background:var(--blue-mid); flex-direction:column; padding:22px 32px; gap:18px; border-bottom:1px solid var(--line-soft); transform:translateY(-150%); transition:transform .3s;}
+    .navlinks.open{transform:translateY(0);}
+    .navlinks a{font-size:14px;}
+    .menu-toggle{display:block;}
+    header .cta-btn.desktop-only{display:none;}
+  }
+
+  .titleblock{border:1px solid var(--line); background:rgba(18,63,105,0.55); font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.04em; color:var(--fog); display:grid; grid-template-columns:repeat(4,1fr);}
+  .titleblock div{padding:9px 14px; border-left:1px solid var(--line);}
+  .titleblock div:first-child{border-left:none;}
+  .titleblock b{display:block; color:var(--ink); font-size:11.5px; margin-top:2px;}
+  @media (max-width:700px){.titleblock{grid-template-columns:repeat(2,1fr);} .titleblock div:nth-child(3){border-left:none;}}
+
+  .hero{padding:140px 0 0; position:relative;}
+  .hero-grid{display:grid; grid-template-columns:1.05fr 0.95fr; gap:52px; align-items:start; padding-bottom:52px;}
+  .hero h1{font-size:clamp(32px, 4.2vw, 52px); line-height:0.98; margin-bottom:20px;}
+  .hero h1 .accent{color:var(--redline);}
+  .hero p.lead{font-size:17px; color:var(--fog); max-width:500px; margin-bottom:30px;}
+  .hero-ctas{display:flex; gap:22px; align-items:center; flex-wrap:wrap; margin-bottom:34px;}
+  .link-arrow{font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--ink); border-bottom:1px solid var(--line); padding-bottom:2px; transition:border-color .2s;}
+  .link-arrow:hover{border-color:var(--redline);}
+  .hero-media{position:relative;}
+  .hero-media .frame{position:relative; border:1px solid var(--line); overflow:hidden;}
+  .hero-media img{width:100%; display:block; filter:saturate(0.85) contrast(1.03);}
+  .fig-tag{position:absolute; top:0; left:0; background:var(--blue-deep); border-right:1px solid var(--line); border-bottom:1px solid var(--line); color:var(--fog); font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.08em; padding:6px 12px;}
+  .cap-strip{background:var(--blue-mid); border-top:1px solid var(--line); padding:11px 14px; display:flex; flex-wrap:wrap; gap:4px 18px; font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--ink);}
+  .cap-strip span{color:var(--fog);}
+
+  .proof-band-section{padding:0 0 76px;}
+  .proof-band-head{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; margin-bottom:26px;}
+  .img-pair{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  .img-pair-item{border:1px solid var(--line); overflow:hidden; background:var(--blue-mid);}
+  .img-pair-item img{width:100%; aspect-ratio:4/3; object-fit:cover;}
+  .img-pair-cap{padding:12px 15px; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.03em; color:var(--fog); border-top:1px solid var(--line);}
+  @media (max-width:820px){.img-pair{grid-template-columns:1fr;}}
+  .proof-full{border:1px solid var(--line); overflow:hidden; margin-top:20px;}
+  .proof-full img{width:100%;}
+  .proof-full-cap{padding:12px 16px; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.03em; color:var(--fog); border-top:1px solid var(--line); background:var(--blue-mid);}
+
+  .stat-strip{border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft); background:var(--blue-mid);}
+  .stat-strip .wrap{display:grid; grid-template-columns:repeat(4,1fr); padding:24px 32px;}
+  .stat{text-align:left; padding:0 20px; border-left:1px solid var(--line-soft);}
+  .stat:first-child{border-left:none; padding-left:0;}
+  .stat .num{font-family:'Big Shoulders Display',sans-serif; font-size:24px; font-weight:800;}
+  .stat .label{font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--fog); letter-spacing:0.04em; margin-top:4px; text-transform:uppercase;}
+  @media (max-width:800px){.stat-strip .wrap{grid-template-columns:repeat(2,1fr); gap:20px 0;} .stat{border-left:none; padding-left:0;}}
+
+  section{padding:88px 0; position:relative; scroll-margin-top:84px;}
+  #top{scroll-margin-top:0;}
+  .section-head{max-width:680px; margin-bottom:44px;}
+  .section-head h2{font-size:clamp(26px,3.2vw,40px); line-height:1.03;}
+  .section-head p{color:var(--fog); font-size:15.5px; margin-top:14px; max-width:600px;}
+
+  .index-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:1px; background:var(--line-soft); border:1px solid var(--line-soft);}
+  .index-col{background:var(--blue-deep); padding:22px 20px;}
+  .index-col a{display:block;}
+  .index-col-head{font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--redline); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:4px;}
+  .index-col-title{font-family:'Big Shoulders Display',sans-serif; font-weight:700; font-size:15px; color:var(--ink); text-transform:uppercase; margin-bottom:16px; letter-spacing:0.01em;}
+  .index-item{display:flex; gap:8px; font-size:12.5px; color:var(--fog); padding:7px 0; border-top:1px solid var(--line-soft);}
+  .index-item:first-of-type{border-top:none;}
+  .index-item .n{font-family:'IBM Plex Mono',monospace; color:var(--redline); font-size:11px; flex-shrink:0;}
+  @media (max-width:1100px){.index-grid{grid-template-columns:repeat(3,1fr);}}
+  @media (max-width:700px){.index-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:480px){.index-grid{grid-template-columns:1fr;}}
+
+  .why-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line-soft); border:1px solid var(--line-soft);}
+  .why-card{background:var(--blue-deep); padding:26px 22px;}
+  .why-card .tag{font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--redline); letter-spacing:0.08em; margin-bottom:12px;}
+  .why-card .without{font-size:12.5px; color:var(--fog); margin-bottom:9px;}
+  .why-card .without b{color:#CBDAE9; font-weight:600;}
+  .why-card .with{font-size:13px; color:var(--ink); border-left:2px solid var(--redline); padding-left:11px;}
+  @media (max-width:980px){.why-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:600px){.why-grid{grid-template-columns:1fr;}}
+
+  .sheet{margin-bottom:44px; scroll-margin-top:84px;}
+  .sheet:last-child{margin-bottom:0;}
+  .sheet-label{display:flex; align-items:center; gap:14px; margin-bottom:14px;}
+  .sheet-label .code{font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--redline); border:1px solid var(--redline); padding:3px 9px; letter-spacing:0.06em;}
+  .sheet-label h3{font-family:'Big Shoulders Display',sans-serif; font-size:19px; font-weight:700; letter-spacing:0.02em; color:var(--ink);}
+  .schedule{border:1px solid var(--line);}
+  .sch-row{display:grid; grid-template-columns:52px 250px 1fr; border-top:1px solid var(--line);}
+  .sch-row:first-child{border-top:none;}
+  .sch-row > div{padding:15px 16px; border-left:1px solid var(--line);}
+  .sch-row > div:first-child{border-left:none;}
+  .sch-item{font-family:'IBM Plex Mono',monospace; color:var(--redline); font-size:13px;}
+  .sch-cap{font-family:'Big Shoulders Display',sans-serif; font-weight:700; font-size:14.5px; letter-spacing:0.01em; text-transform:uppercase; color:var(--ink); align-self:center;}
+  .sch-desc{font-size:13px; color:var(--fog); line-height:1.5;}
+  @media (max-width:820px){
+    .sch-row{grid-template-columns:1fr;}
+    .sch-row > div{border-left:none; border-top:1px solid var(--line-soft); padding:11px 16px;}
+    .sch-row > div:first-child{border-top:none;}
+  }
+
+  .flow{display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--line);}
+  .flow-step{padding:22px 20px; border-left:1px solid var(--line);}
+  .flow-step:first-child{border-left:none;}
+  .flow-num{font-family:'IBM Plex Mono',monospace; color:var(--redline); font-size:12px; margin-bottom:8px;}
+  .flow-step h3{font-family:'Big Shoulders Display',sans-serif; font-size:17px; margin-bottom:6px; font-weight:700;}
+  .flow-step p{font-size:12.5px; color:var(--fog); line-height:1.5;}
+  @media (max-width:820px){.flow{grid-template-columns:1fr;} .flow-step{border-left:none; border-top:1px solid var(--line);} .flow-step:first-child{border-top:none;}}
+
+  .proof-block p.intro{color:var(--fog); font-size:14.5px; max-width:640px; margin-bottom:20px;}
+
+  .walk-grid{display:grid; grid-template-columns:1fr 1fr; gap:52px; align-items:center;}
+  .walk-features{list-style:none; margin-top:24px; display:flex; flex-direction:column; gap:13px;}
+  .walk-features li{font-size:14px; color:var(--ink); padding-left:22px; position:relative;}
+  .walk-features li::before{content:'—'; position:absolute; left:0; color:var(--redline);}
+  .walk-visual{border:1px solid var(--line);}
+  @media (max-width:820px){.walk-grid{grid-template-columns:1fr;}}
+
+  .sovereign{background:var(--blue-mid); border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft);}
+  .tricolor{width:60px; height:4px; display:flex; margin-bottom:24px; overflow:hidden;}
+  .tricolor span{flex:1;}
+  .tricolor .s1{background:#FF9933;} .tricolor .s2{background:var(--ink);} .tricolor .s3{background:#138808;}
+  .sovereign-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:52px;}
+  .sovereign h2{font-size:clamp(24px,3vw,34px); margin-bottom:18px;}
+  .sovereign p.lead{font-size:16px; color:var(--ink); margin-bottom:18px; max-width:540px;}
+  .sovereign p.sub{font-size:13.5px; color:var(--fog); max-width:520px;}
+  .sov-list{border:1px solid var(--line);}
+  .sov-row{padding:16px 20px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; font-size:13px;}
+  .sov-row:last-child{border-bottom:none;}
+  .sov-row .k{color:var(--fog);}
+  .sov-row .v{font-family:'IBM Plex Mono',monospace; color:var(--redline); font-size:11.5px;}
+  @media (max-width:820px){.sovereign-grid{grid-template-columns:1fr;}}
+
+  .eng-strip{display:grid; grid-template-columns:1fr 1fr; gap:52px; align-items:center;}
+  .eng-strip .section-head{margin-bottom:0;}
+  @media (max-width:820px){.eng-strip{grid-template-columns:1fr;}}
+
+  .contact{background:var(--blue-panel); border-top:1px solid var(--line-soft);}
+  .contact-grid{display:grid; grid-template-columns:1.2fr 0.8fr; gap:52px;}
+  .contact h2{font-size:clamp(26px,3.4vw,42px); margin-bottom:16px;}
+  .contact p.lead{color:var(--fog); font-size:15.5px; max-width:480px; margin-bottom:28px;}
+  .contact-box{border:1px solid var(--line); padding:28px; background:var(--blue-deep);}
+  .contact-box .row{margin-bottom:18px;}
+  .contact-box .row:last-child{margin-bottom:0;}
+  .contact-box .k{font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--fog); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:6px;}
+  .contact-box .v{font-size:14px; color:var(--ink);}
+  .contact-box .v a{color:var(--redline); border-bottom:1px solid transparent; transition:border-color .2s;}
+  .contact-box .v a:hover{border-color:var(--redline);}
+  @media (max-width:820px){.contact-grid{grid-template-columns:1fr;}}
+
+  footer{padding:36px 0; border-top:1px solid var(--line-soft);}
+  .foot-grid{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:22px;}
+  .foot-grid img{height:22px;}
+  .foot-links{display:flex; gap:24px; flex-wrap:wrap;}
+  .foot-links a{font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.03em; text-transform:uppercase; color:var(--fog);}
+  .foot-links a:hover{color:var(--ink);}
+  .foot-meta{font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:#4E7BA3; margin-top:18px;}
+
+  @media (max-width:600px){
+    section{padding:52px 0;}
+    .hero{padding-top:104px;}
+    .hero-grid{grid-template-columns:1fr; gap:36px;}
+    .wrap{padding:0 20px;}
+    .proof-band-section{padding-bottom:56px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#top" class="brand"><img src="assets/logo.png" alt="ODAM Spatial"></a>
+    <div class="navlinks" id="navlinks">
+      <a href="#proof">Demonstration</a>
+      <a href="#capability">Capability</a>
+      <a href="#why">Why ODAM</a>
+      <a href="#sovereign">Sovereign</a>
+      <a href="#contact">Contact</a>
+      <a href="mailto:odamspatial@gmail.com?subject=Capability%20Demo%20Request" class="cta-btn">Schedule a Demo</a>
+    </div>
+    <a href="mailto:odamspatial@gmail.com?subject=Capability%20Demo%20Request" class="cta-btn desktop-only">Schedule a Demo</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">&#9776;</button>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Spatial Intelligence &middot; Reality Intelligence</div>
+          <h1>Digitising the built world.<br><span class="accent">Hull to hold. Keel to deck.</span></h1>
+          <p class="lead">ODAM Spatial captures ships, submarines and shipyard facilities in 360&deg;/LiDAR reality capture, then checks the scan against the design model to verify dimensions, thickness and deviations &mdash; full-cycle turnaround in under an hour.</p>
+          <div class="hero-ctas">
+            <a href="mailto:odamspatial@gmail.com?subject=Capability%20Demo%20Request" class="cta-btn">Schedule a Capability Demo</a>
+            <a href="#proof" class="link-arrow">See real capture data &darr;</a>
+          </div>
+          <div class="titleblock">
+            <div>PROJECT<b>Digital Built Environment</b></div>
+            <div>DWG NO<b>ODAM&ndash;001</b></div>
+            <div>SCALE<b>N.T.S.</b></div>
+            <div>REV<b>E</b></div>
+          </div>
+        </div>
+        <div class="hero-media">
+          <div class="frame">
+            <span class="fig-tag">FIG. 01</span>
+            <img src="assets/hero_360.jpg" alt="360-degree reality capture of a submarine hull, Visakhapatnam">
+            <div class="cap-strip">
+              <div><span>LOCATION</span> VISAKHAPATNAM, IN</div>
+              <div><span>METHOD</span> 360&deg; + LiDAR</div>
+              <div><span>CAPTURED</span> 24.04.2026</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="proof-band-section" id="proof">
+    <div class="wrap">
+      <div class="proof-band-head">
+        <div class="section-head" style="margin-bottom:0;">
+          <div class="eyebrow">Capability Demonstration</div>
+          <h2>The Capture, Direct</h2>
+        </div>
+      </div>
+      <div class="img-pair">
+        <div class="img-pair-item">
+          <img src="assets/compartment_measurement.jpg" alt="3D point cloud measurement of a cargo tank compartment showing dimensions and plate thickness">
+          <div class="img-pair-cap">FIG. 02 &mdash; Cargo tank compartment: 18.92m &times; 12.48m &times; 8.64m, 18.6mm avg plate thickness, scan-vs-AVEVA sensor fusion</div>
+        </div>
+        <div class="img-pair-item">
+          <img src="assets/pointcloud.jpg" alt="Point cloud of Kursura submarine hull, elevation-mapped">
+          <div class="img-pair-cap">FIG. 03 &mdash; Kursura submarine, Visakhapatnam: point cloud, elevation-mapped hull &amp; deck</div>
+        </div>
+      </div>
+      <div class="proof-full">
+        <img src="assets/facility_survey.jpg" alt="Whole-shipyard 3D point cloud survey showing dry docks, wet berths, cranes, fabrication yard and assembly halls">
+        <div class="proof-full-cap">FIG. 04 &mdash; Whole-yard 3D point cloud survey: aerial + mobile + terrestrial LiDAR fusion, millimeter-level accuracy, full facility reconstruction</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stat-strip">
+    <div class="wrap">
+      <div class="stat"><div class="num">&lt;1 HR</div><div class="label">Full-cycle turnaround</div></div>
+      <div class="stat"><div class="num">360&deg;+LiDAR</div><div class="label">Capture method</div></div>
+      <div class="stat"><div class="num">On-Prem</div><div class="label">Secured deployment</div></div>
+      <div class="stat"><div class="num">India</div><div class="label">Engineered &amp; operated</div></div>
+    </div>
+  </div>
+
+  <section id="capability">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">At A Glance</div>
+        <h2>Capability Index</h2>
+        <p>Twenty-one capabilities across five disciplines. Full detail in the schedule below.</p>
+      </div>
+      <div class="index-grid">
+        <div class="index-col">
+          <a href="#sheet-a"><div class="index-col-head">Sheet A</div><div class="index-col-title">Capture &amp; Metrology</div></a>
+          <div class="index-item"><span class="n">01</span>As-Built Hull &amp; Structure Capture</div>
+          <div class="index-item"><span class="n">02</span>Machinery &amp; Compartment Capture</div>
+          <div class="index-item"><span class="n">03</span>Dimensional &amp; Thickness Verification</div>
+          <div class="index-item"><span class="n">04</span>Tank Volume &amp; Calibration Check</div>
+          <div class="index-item"><span class="n">05</span>Large-Scale Yard &amp; Industrial Site Capture</div>
+        </div>
+        <div class="index-col">
+          <a href="#sheet-b"><div class="index-col-head">Sheet B</div><div class="index-col-title">Engineering &amp; Lifecycle</div></a>
+          <div class="index-item"><span class="n">06</span>Scan-vs-Model Comparison</div>
+          <div class="index-item"><span class="n">07</span>Retrofit &amp; Upgrade Scanning</div>
+          <div class="index-item"><span class="n">08</span>Compartment Redesign Support</div>
+          <div class="index-item"><span class="n">09</span>New-Construction Rework Prevention</div>
+          <div class="index-item"><span class="n">10</span>As-Built Piping Reconciliation</div>
+        </div>
+        <div class="index-col">
+          <a href="#sheet-c"><div class="index-col-head">Sheet C</div><div class="index-col-title">Operations &amp; Compliance</div></a>
+          <div class="index-item"><span class="n">11</span>Confined-Space, No-Entry Capture</div>
+          <div class="index-item"><span class="n">12</span>QA/QC &amp; Repair Monitoring</div>
+          <div class="index-item"><span class="n">13</span>Condition &amp; Corrosion Monitoring</div>
+          <div class="index-item"><span class="n">14</span>Classification Society Data Support</div>
+        </div>
+        <div class="index-col">
+          <a href="#sheet-d"><div class="index-col-head">Sheet D</div><div class="index-col-title">Digital Twin &amp; Training</div></a>
+          <div class="index-item"><span class="n">15</span>Digital Twin &amp; Remote Review</div>
+          <div class="index-item"><span class="n">16</span>Virtual Walkthrough &amp; Training</div>
+          <div class="index-item"><span class="n">17</span>Shipyard &amp; Facility Digitisation</div>
+        </div>
+        <div class="index-col">
+          <a href="#sheet-e"><div class="index-col-head">Sheet E</div><div class="index-col-title">Facility-Scale Intelligence</div></a>
+          <div class="index-item"><span class="n">18</span>Whole-Yard 3D Capture &amp; Reconstruction</div>
+          <div class="index-item"><span class="n">19</span>Greenfield &amp; Expansion Reference Planning</div>
+          <div class="index-item"><span class="n">20</span>Dredging &amp; Shoreline Assessment</div>
+          <div class="index-item"><span class="n">21</span>Facility Asset Inventory &amp; Logistics Planning</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Why It Matters</div>
+        <h2>What Changes When You Have It</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-card"><div class="tag">COST</div><div class="without">Without it, <b>fabrication proceeds on assumptions.</b></div><div class="with">Clashes and deviations are caught before metal gets cut.</div></div>
+        <div class="why-card"><div class="tag">TIME</div><div class="without">Without it, <b>survey-to-report cycles stretch into weeks.</b></div><div class="with">Full-cycle scan-to-comparison in under an hour.</div></div>
+        <div class="why-card"><div class="tag">SAFETY</div><div class="without">Without it, <b>confined-space entry puts people at risk.</b></div><div class="with">Dimensional and condition data captured without tank or void entry.</div></div>
+        <div class="why-card"><div class="tag">REWORK</div><div class="without">Without it, <b>deviations surface during installation.</b></div><div class="with">Deviations are flagged at the model stage, before fabrication.</div></div>
+        <div class="why-card"><div class="tag">PROJECT CONTROL</div><div class="without">Without it, <b>oversight relies on periodic walkthroughs.</b></div><div class="with">A granular, navigable record of the asset at any point in time.</div></div>
+        <div class="why-card"><div class="tag">COMPLIANCE</div><div class="without">Without it, <b>documentation trails are manual and inconsistent.</b></div><div class="with">Structured, auditable capture data that stands up to review.</div></div>
+        <div class="why-card"><div class="tag">SECURITY</div><div class="without">Without it, <b>sensitive site data leaves the building.</b></div><div class="with">On-prem deployment. Your data stays with you.</div></div>
+        <div class="why-card"><div class="tag">HANDOVER</div><div class="without">Without it, <b>as-built records are scattered and incomplete.</b></div><div class="with">A structured record for warranty, resale and insurance baseline.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="schedule">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Drawing Index &mdash; Full Detail</div>
+        <h2>Schedule Of Capability</h2>
+        <p>The same twenty-one capabilities, in full &mdash; organised the way a drawing set is: by discipline.</p>
+      </div>
+
+      <div class="sheet" id="sheet-a">
+        <div class="sheet-label"><span class="code">SHEET A</span><h3>Capture &amp; Metrology</h3></div>
+        <div class="schedule">
+          <div class="sch-row"><div class="sch-item">01</div><div class="sch-cap">As-Built Hull &amp; Structure Capture</div><div class="sch-desc">Full hull, decks, superstructure and accommodation spaces captured at true installed condition.</div></div>
+          <div class="sch-row"><div class="sch-item">02</div><div class="sch-cap">Machinery &amp; Compartment Capture</div><div class="sch-desc">Engine rooms, pipework, HVAC, ballast tanks, cargo holds and void spaces in full spatial detail.</div></div>
+          <div class="sch-row"><div class="sch-item">03</div><div class="sch-cap">Dimensional &amp; Thickness Verification</div><div class="sch-desc">Scan-vs-AVEVA sensor fusion for measured dimensions, plate thickness, surface area and volume.</div></div>
+          <div class="sch-row"><div class="sch-item">04</div><div class="sch-cap">Tank Volume &amp; Calibration Check</div><div class="sch-desc">As-captured volume and surface area extraction, cross-checked against calibration and ullage tables.</div></div>
+          <div class="sch-row"><div class="sch-item">05</div><div class="sch-cap">Large-Scale Yard &amp; Industrial Site Capture</div><div class="sch-desc">Entire shipyards and industrial facilities captured and reconstructed in 3D at scale, processed on-prem &mdash; supporting dredging assessment, site-wide layout and infrastructure planning.</div></div>
+        </div>
+      </div>
+
+      <div class="sheet" id="sheet-b">
+        <div class="sheet-label"><span class="code">SHEET B</span><h3>Engineering &amp; Lifecycle</h3></div>
+        <div class="schedule">
+          <div class="sch-row"><div class="sch-item">06</div><div class="sch-cap">Scan-vs-Model Comparison</div><div class="sch-desc">Captured geometry checked against the design model &mdash; deviations surfaced automatically, full-cycle under an hour.</div></div>
+          <div class="sch-row"><div class="sch-item">07</div><div class="sch-cap">Retrofit &amp; Upgrade Scanning</div><div class="sch-desc">Clash detection and pipe-routing verification before cutting into a compartment.</div></div>
+          <div class="sch-row"><div class="sch-item">08</div><div class="sch-cap">Compartment Redesign Support</div><div class="sch-desc">Redesign against real as-installed geometry, not assumed or outdated drawings.</div></div>
+          <div class="sch-row"><div class="sch-item">09</div><div class="sch-cap">New-Construction Rework Prevention</div><div class="sch-desc">Stage-gate scan checks catch deviations before outfitting locks a mistake in place.</div></div>
+          <div class="sch-row"><div class="sch-item">10</div><div class="sch-cap">As-Built Piping Reconciliation</div><div class="sch-desc">Pipe runs and diameters extracted from the point cloud &mdash; know what's where before a refit begins.</div></div>
+        </div>
+      </div>
+
+      <div class="sheet" id="sheet-c">
+        <div class="sheet-label"><span class="code">SHEET C</span><h3>Operations &amp; Compliance</h3></div>
+        <div class="schedule">
+          <div class="sch-row"><div class="sch-item">11</div><div class="sch-cap">Confined-Space, No-Entry Capture</div><div class="sch-desc">Dimensional and condition data from tanks and voids without personnel entry.</div></div>
+          <div class="sch-row"><div class="sch-item">12</div><div class="sch-cap">QA/QC &amp; Repair Monitoring</div><div class="sch-desc">Before/after verification during refits, alignment checks and structural deformation monitoring.</div></div>
+          <div class="sch-row"><div class="sch-item">13</div><div class="sch-cap">Condition &amp; Corrosion Monitoring</div><div class="sch-desc">Repeat capture builds a time-series record for predictive maintenance planning.</div></div>
+          <div class="sch-row"><div class="sch-item">14</div><div class="sch-cap">Classification Society Data Support<span class="pursuing">Pursuing Class Approval</span></div><div class="sch-desc">Bringing scan-verified dimensional and thickness data into the class inspection process.</div></div>
+        </div>
+      </div>
+
+      <div class="sheet" id="sheet-d">
+        <div class="sheet-label"><span class="code">SHEET D</span><h3>Digital Twin &amp; Training</h3></div>
+        <div class="schedule">
+          <div class="sch-row"><div class="sch-item">15</div><div class="sch-cap">Digital Twin &amp; Remote Review</div><div class="sch-desc">A living, navigable reference of the vessel for remote inspection and progress tracking.</div></div>
+          <div class="sch-row"><div class="sch-item">16</div><div class="sch-cap">Virtual Walkthrough &amp; Training</div><div class="sch-desc">Desktop, VR or AR navigation of the captured asset for training and familiarisation.</div></div>
+          <div class="sch-row"><div class="sch-item">17</div><div class="sch-cap">Shipyard &amp; Facility Digitisation</div><div class="sch-desc">Dry docks, slipways and workshops mapped for layout and crane-path planning.</div></div>
+        </div>
+      </div>
+
+      <div class="sheet" id="sheet-e">
+        <div class="sheet-label"><span class="code">SHEET E</span><h3>Facility-Scale Intelligence</h3></div>
+        <div class="schedule">
+          <div class="sch-row"><div class="sch-item">18</div><div class="sch-cap">Whole-Yard 3D Capture &amp; Reconstruction</div><div class="sch-desc">Entire shipyards and industrial facilities captured via aerial, mobile and terrestrial LiDAR, fused into a single high-density, survey-grade point cloud.</div></div>
+          <div class="sch-row"><div class="sch-item">19</div><div class="sch-cap">Greenfield &amp; Expansion Reference Planning</div><div class="sch-desc">Benchmark a new yard's design, or plan an expansion to an existing one, against real as-built geometry instead of assumptions.</div></div>
+          <div class="sch-row"><div class="sch-item">20</div><div class="sch-cap">Dredging &amp; Shoreline Assessment</div><div class="sch-desc">Berth depth, shoreline and waterway data extracted from the same capture to support dredging volume estimates and environmental filings.</div></div>
+          <div class="sch-row"><div class="sch-item">21</div><div class="sch-cap">Facility Asset Inventory &amp; Logistics Planning</div><div class="sch-desc">Cranes, berths, docks and buildings catalogued spatially &mdash; feeding maintenance systems, asset valuation and crane-path or material-flow simulation.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">The Pipeline</div>
+        <h2>Capture. Compare. Deliver. Control.</h2>
+      </div>
+      <div class="flow">
+        <div class="flow-step"><div class="flow-num">01</div><h3>Capture</h3><p>360&deg; and LiDAR reality capture of the physical asset.</p></div>
+        <div class="flow-step"><div class="flow-num">02</div><h3>Compare</h3><p>Captured geometry checked against the design model.</p></div>
+        <div class="flow-step"><div class="flow-num">03</div><h3>Deliver</h3><p>Full-cycle turnaround, under an hour, to a reviewable report.</p></div>
+        <div class="flow-step"><div class="flow-num">04</div><h3>Control</h3><p>Navigate the asset and maintain oversight without being on site.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proof-extended">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Continued Evidence</div>
+        <h2>Kursura Submarine, In Full</h2>
+        <p class="intro" style="max-width:640px;">The same capture, processed further &mdash; textured reconstruction and full-vessel model, using the same pipeline run on commercial and industrial projects.</p>
+      </div>
+      <div class="img-pair">
+        <div class="img-pair-item">
+          <img src="assets/mesh.jpg" alt="Textured mesh reconstruction of submarine compartment">
+          <div class="img-pair-cap">FIG. 05 &mdash; Textured reconstruction, structural detail</div>
+        </div>
+        <div class="img-pair-item">
+          <img src="assets/full_recon.jpg" alt="Full vessel reconstruction">
+          <div class="img-pair-cap">FIG. 06 &mdash; Full vessel, capture-to-model</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WALKTHROUGH -->
+  <section id="walkthrough">
+    <div class="wrap">
+      <div class="walk-grid">
+        <div>
+          <div class="eyebrow">Beyond The Scan</div>
+          <h2>Walk It. Don't Just View It.</h2>
+          <p style="color:var(--fog); font-size:15.5px; margin-top:14px; max-width:460px;">Captured data becomes an interactive walkthrough &mdash; navigate compartments, inspect systems, and review the asset remotely, without physical access.</p>
+          <ul class="walk-features">
+            <li>Remote, repeatable access to the asset</li>
+            <li>Deployable on desktop, VR, or AR</li>
+            <li>Built for training, familiarisation, and stakeholder review</li>
+            <li>No dependency on physical availability of the asset</li>
+          </ul>
+        </div>
+        <div class="walk-visual"><img src="assets/hero_360.jpg" alt="Interactive virtual tour of captured vessel"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sovereign" class="sovereign">
+    <div class="wrap">
+      <div class="sovereign-grid">
+        <div>
+          <div class="tricolor"><span class="s1"></span><span class="s2"></span><span class="s3"></span></div>
+          <div class="eyebrow">Sovereign. Secure.</div>
+          <h2>Made Here. Stays Here.</h2>
+          <p class="lead">ODAM Spatial is engineered and operated end-to-end in India. Every deployment can run fully on-premise &mdash; your data never leaves your site.</p>
+          <p class="sub">For strategic and classified projects, that isn't a feature. It's the requirement that makes the project possible at all.</p>
+        </div>
+        <div class="sov-list">
+          <div class="sov-row"><span class="k">Deployment</span><span class="v">ON-PREMISE / CLOUD-OPTIONAL</span></div>
+          <div class="sov-row"><span class="k">Data residency</span><span class="v">CLIENT SITE, INDIA</span></div>
+          <div class="sov-row"><span class="k">Engine</span><span class="v">PROPRIETARY, INDIGENOUS</span></div>
+          <div class="sov-row"><span class="k">Operations</span><span class="v">END-TO-END INDIAN</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="engineered">
+    <div class="wrap">
+      <div class="eng-strip">
+        <div class="section-head">
+          <div class="eyebrow">Not Off The Shelf</div>
+          <h2>Engineered To Order</h2>
+          <p>Every deployment is scoped to the asset, the site, and the constraints you actually have. Turnkey where you want turnkey. Integrated into your existing workflow where you don't.</p>
+        </div>
+        <div class="sov-list">
+          <div class="sov-row"><span class="k">Capture</span><span class="v">360&deg; / PHOTOGRAMMETRY / LiDAR</span></div>
+          <div class="sov-row"><span class="k">Comparison</span><span class="v">SCAN-VS-MODEL, AVEVA &amp; CAD</span></div>
+          <div class="sov-row"><span class="k">Delivery</span><span class="v">TURNKEY OR INTEGRATED</span></div>
+          <div class="sov-row"><span class="k">Scale</span><span class="v">SINGLE ASSET TO FACILITY-WIDE</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div>
+          <div class="eyebrow">Let's Talk</div>
+          <h2>Schedule A Capability Demo</h2>
+          <p class="lead">See the capture-to-comparison pipeline on a real asset, and talk through what an engagement would look like for your site.</p>
+          <a href="mailto:odamspatial@gmail.com?subject=Capability%20Demo%20Request" class="cta-btn">Email Us &rarr;</a>
+        </div>
+        <div class="contact-box">
+          <div class="row"><div class="k">Email</div><div class="v"><a href="mailto:odamspatial@gmail.com">odamspatial@gmail.com</a></div></div>
+          <div class="row"><div class="k">Office</div><div class="v">198, 2nd Floor, CMH Road,<br>Indiranagar, Bengaluru 560038</div></div>
+          <div class="row"><div class="k">Company</div><div class="v">ODAM Spatial Private Limited</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <img src="assets/logo.png" alt="ODAM Spatial">
+      <div class="foot-links">
+        <a href="#proof">Demonstration</a>
+        <a href="#capability">Capability</a>
+        <a href="#why">Why ODAM</a>
+        <a href="#sovereign">Sovereign</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="foot-meta">&copy; 2026 ODAM Spatial Private Limited &middot; Bengaluru, India &middot; Spatial Intelligence &amp; Reality Capture</div>
+  </div>
+</footer>
+
+<script>
+  var toggle = document.getElementById('menuToggle');
+  var navlinks = document.getElementById('navlinks');
+  if(toggle && navlinks){
+    toggle.addEventListener('click', function(){ navlinks.classList.toggle('open'); });
+  }
+
+  var HEADER_OFFSET = 84;
+  function scrollToId(id){
+    var el = document.getElementById(id);
+    if(!el) return false;
+    var rect = el.getBoundingClientRect();
+    var targetY = rect.top + (window.pageYOffset || document.documentElement.scrollTop) - (id === 'top' ? 0 : HEADER_OFFSET);
+    try{
+      window.scrollTo({top: targetY, behavior:'smooth'});
+    }catch(e){
+      window.scrollTo(0, targetY);
+    }
+    return true;
+  }
+
+  var allAnchors = document.querySelectorAll('a[href^="#"]');
+  for(var i=0;i<allAnchors.length;i++){
+    allAnchors[i].addEventListener('click', function(e){
+      var href = this.getAttribute('href');
+      if(!href || href.length < 2) return;
+      var id = href.slice(1);
+      var found = scrollToId(id);
+      if(found){
+        e.preventDefault();
+        try{ if(history && history.pushState){ history.pushState(null, '', '#' + id); } }catch(err){}
+      }
+      if(navlinks){ navlinks.classList.remove('open'); }
+    });
+  }
+</script>
+
+</body>
+</html>
